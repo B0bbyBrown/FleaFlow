@@ -1,0 +1,52 @@
+﻿FleaFlow - 11 MVP Feature Scope
+MVP Definition
+The Minimum Viable Product is the smallest version of FleaFlow that can be launched to real Garden Route vendors and buyers for testing and validation.
+In Scope (MVP)
+Core Features:
+1. Authentication
+   * Email + Password / Social login
+   * Role-based access (Customer vs Vendor vs Admin)
+2. Vendor Onboarding
+   * Vendor application form
+   * Admin approval workflow
+   * One-time setup fee payment (R350)
+3. Product Listing
+   * Vendors can submit products for approval
+   * Multiple image uploads
+   * Title, description, price, category, condition, quantity
+   * Admin approves or rejects each product
+4. Marketplace
+   * Public product browsing with search and filters
+   * Product detail page
+   * Vendor profile page (basic)
+5. Cart & Checkout
+   * Add to cart
+   * Choose Pickup or Local Delivery
+   * Stripe payment
+   * Basic order confirmation
+6. Dashboards
+   * Simple Vendor Dashboard (manage listings + orders)
+   * Admin Dashboard (approve vendors/products, view orders)
+7. Order Management
+   * Basic order status updates
+   * Buyer and vendor can see order details
+________________
+
+
+Out of Scope for MVP
+* Market Events calendar
+* Advanced analytics
+* Reviews & ratings
+* Wishlist / Favourites
+* WhatsApp notifications
+* Advanced delivery management
+* Payout automation (manual for first version)
+* Mobile app (web only)
+________________
+
+
+Success Criteria for MVP Launch
+* At least 15–20 approved vendors
+* At least 50 live products
+* First 5 successful paid orders
+* Positive feedback from vendors on ease of use

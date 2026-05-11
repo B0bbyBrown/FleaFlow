@@ -1,0 +1,17 @@
+﻿FleaFlow - 01 Purpose & Mission
+Vision
+FleaFlow is a modern, minimal digital flea market platform built specifically for the Garden Route (Mossel Bay to Plettenberg Bay). It empowers local market vendors to sell their goods online between physical market days.
+Core Purpose
+To create a trusted online extension of the Garden Route’s weekend markets by connecting local vendors with buyers across the region.
+Main Goals
+* Help Garden Route vendors earn more consistently throughout the week
+* Make listing items fast and simple for real market sellers
+* Provide buyers easy access to local products with pickup or local delivery options
+* Maintain quality through proper vetting of vendors and products
+* Build a clean, modern, and community-oriented platform
+Key Objectives
+* Extremely easy product listing (under 60 seconds)
+* Support both market pickup and local delivery (Mossel Bay to Plett)
+* Vet both vendors and individual products
+* Use a modern and minimal design aesthetic
+* Generate revenue through vendor setup fee + small commission on sales

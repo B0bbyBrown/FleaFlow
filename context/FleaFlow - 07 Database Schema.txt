@@ -1,0 +1,169 @@
+﻿FleaFlow - 07 Database Schema
+________________
+
+
+FleaFlow - Database Schema
+Database Details
+* Provider: PlanetScale
+* ORM: Prisma
+* Type: MySQL (PlanetScale compatible)
+Core Models:
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  phone         String?   // Important for South African users
+  role          Role     @default(CUSTOMER)
+  image         String?
+  
+  vendorProfile VendorProfile?
+  addresses     Address[]
+  orders        Order[]   @relation("BuyerOrders")
+  
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+
+model VendorProfile {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id])
+  
+  marketStall     String?
+  bio             String?
+  isApproved      Boolean  @default(false)
+  approvedAt      DateTime?
+  
+  products        Product[]
+  setupFeePaid    Boolean  @default(false)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+
+model Product {
+  id              String   @id @default(cuid())
+  title           String
+  description     String
+  price           Decimal  @db.Decimal(10, 2)
+  images          String[] // Array of image URLs
+  category        Category
+  condition       Condition
+  quantity        Int      @default(1)
+  isAvailable     Boolean  @default(true)
+  isApproved      Boolean  @default(false)
+  
+  vendorId        String
+  vendor          VendorProfile @relation(fields: [vendorId], references: [id])
+  
+  orderItems      OrderItem[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+
+model Order {
+  id              String      @id @default(cuid())
+  buyerId         String
+  buyer           User        @relation("BuyerOrders", fields: [buyerId], references: [id])
+  
+  total           Decimal     @db.Decimal(10, 2)
+  status          OrderStatus @default(PENDING)
+  pickupMethod    PickupMethod
+  
+  // Pickup details
+  pickupLocation  String?
+  marketDate      DateTime?
+  
+  // Delivery details
+  deliveryAddress String?
+  deliveryFee     Decimal?    @db.Decimal(10, 2)
+  
+  items           OrderItem[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+
+model OrderItem {
+  id          String  @id @default(cuid())
+  orderId     String
+  order       Order   @relation(fields: [orderId], references: [id])
+  productId   String
+  product     Product @relation(fields: [productId], references: [id])
+  quantity    Int
+  priceAtTime Decimal @db.Decimal(10, 2)
+}
+
+
+model Address {
+  id          String  @id @default(cuid())
+  userId      String
+  user        User    @relation(fields: [userId], references: [id])
+  street      String
+  suburb      String
+  town        String  // e.g. Mossel Bay, Knysna, Plettenberg Bay
+  province    String  @default("Western Cape")
+  postalCode  String
+  isDefault   Boolean @default(false)
+}
+
+
+model MarketEvent {
+  id          String   @id @default(cuid())
+  name        String   // e.g. "Plett Market - May 2026"
+  date        DateTime
+  location    String
+  isActive    Boolean  @default(true)
+}
+
+
+
+
+Enums:
+enum Role {
+  CUSTOMER
+  VENDOR
+  ADMIN
+}
+
+
+enum Category {
+  CLOTHING
+  VINTAGE
+  HOME
+  ELECTRONICS
+  COLLECTIBLES
+  CRAFTS
+  FURNITURE
+  FOOD
+  OTHER
+}
+
+
+enum Condition {
+  NEW
+  LIKE_NEW
+  GOOD
+  FAIR
+  WORN
+}
+
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  READY_FOR_PICKUP
+  DELIVERING
+  COMPLETED
+  CANCELLED
+}
+
+
+enum PickupMethod {
+  PICKUP
+  DELIVERY
+}

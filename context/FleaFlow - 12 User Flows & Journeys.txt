@@ -1,0 +1,89 @@
+﻿FleaFlow - 12 User Flows & Journeys
+Overview
+This document maps out the main user journeys to ensure the platform is intuitive and logical.
+________________
+
+
+1. Vendor Onboarding Journey
+1. Lands on homepage → Clicks "Become a Vendor"
+2. Creates account (email/phone)
+3. Fills Vendor Application Form
+4. Pays one-time setup fee (R350)
+5. Application goes to Admin for review
+6. Receives email when approved
+7. Logs into Vendor Dashboard
+8. Starts submitting products for approval
+________________
+
+
+2. Product Listing Journey (Vendor)
+1. Vendor goes to Dashboard → "List New Product"
+2. Uploads minimum 3 photos
+3. Fills title, description, price, category, condition, quantity
+4. Submits for approval
+5. Product status = "Under Review"
+6. Admin approves → Product becomes live
+7. Vendor gets notification
+________________
+
+
+3. Buyer Shopping Journey
+1. Browses products (homepage or /market)
+2. Uses filters (Category, Price, Location, Condition)
+3. Clicks on a product → Views details + vendor info
+4. Adds to cart
+5. Goes to cart → Chooses Pickup or Local Delivery
+6. Enters delivery address (if needed)
+7. Proceeds to checkout
+8. Pays via Stripe
+9. Receives order confirmation
+________________
+
+
+4. Order Fulfillment Journey
+Buyer Side:
+* Views order status
+* Receives updates (e.g. "Ready for Pickup")
+Vendor Side:
+* Sees new order in dashboard
+* Confirms order
+* Marks as "Ready for Pickup" or prepares for delivery
+* Updates status after transaction
+Admin Side:
+* Can view all orders
+* Can intervene in disputes
+________________
+
+
+5. Admin Workflow
+1. Logs into Admin Dashboard
+2. Reviews pending vendor applications
+3. Approves / rejects vendors
+4. Reviews pending products
+5. Approves / rejects products
+6. Monitors orders and platform health
+________________
+
+
+Key User Flow Priorities for MVP
+Priority
+	Flow
+	Importance
+	1
+	Vendor Onboarding
+	Critical
+	2
+	Product Submission + Approval
+	Critical
+	3
+	Browsing & Buying
+	Critical
+	4
+	Checkout + Payment
+	Critical
+	5
+	Basic Order Management
+	High
+	6
+	Admin Moderation
+	High

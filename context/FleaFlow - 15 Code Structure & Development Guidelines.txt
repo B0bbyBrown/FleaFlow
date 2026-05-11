@@ -1,0 +1,75 @@
+﻿FleaFlow - 15 Code Structure & Development Guidelines
+Purpose
+Provide clear structure and rules so the codebase stays clean, consistent, and easy to work with (especially important when using Cursor + LLMs).
+Project Root Structure
+fleaflow/
+├── src/
+│   ├── app/                    # Next.js App Router pages & layouts
+│   ├── ui/                     # Custom UI Component Library
+│   ├── components/             # App-specific components
+│   ├── features/               # Feature-based folders (recommended)
+│   ├── lib/                    # Utilities, prisma, stripe, auth, etc.
+│   ├── hooks/
+│   ├── types/
+│   ├── actions/                # Server Actions
+│   └── constants/
+├── prisma/
+│   └── schema.prisma
+├── public/
+├── docs/                       # All documentation
+└── scripts/
+Feature-Based Organization (Strongly Recommended)
+src/features/
+├── auth/
+├── vendor/
+├── products/
+├── marketplace/
+├── cart/
+├── orders/
+├── admin/
+└── onboarding/
+Each feature folder should contain:
+* components/
+* actions.ts
+* api.ts (if needed)
+* types.ts
+* utils.ts
+________________
+
+
+Coding Standards
+General Rules:
+* Always use TypeScript (strict mode)
+* Prefer Server Components by default
+* Use Server Actions for form submissions and mutations
+* Component names: PascalCase
+* File names: kebab-case for CSS modules, PascalCase for components
+* Keep components small and focused
+Custom UI Library Rules (src/ui/):
+* Every component must have its own folder
+* Use CSS Modules (.module.css)
+* Export from index.ts
+* Support dark mode where possible
+Naming Conventions:
+* Database models → Singular (e.g. Product, Order)
+* Routes → kebab-case (/vendor/dashboard)
+* Variables → camelCase
+* Constants → UPPER_SNAKE_CASE or PascalCase
+________________
+
+
+Development Workflow
+1. Create feature branch (feature/vendor-onboarding)
+2. Develop feature
+3. Test locally
+4. Update relevant documentation if needed
+5. Merge to main after review
+________________
+
+
+Performance & Best Practices
+* Optimize images (UploadThing + Next.js Image)
+* Use proper loading states
+* Implement proper error boundaries
+* Keep bundle size in mind (mobile users)
+* Use React Server Components aggressively

@@ -1,0 +1,78 @@
+﻿FleaFlow - 08 Monetization & Fee Structure
+Overview
+FleaFlow will generate revenue through a combination of a one-time setup fee and a commission on sales. The model is designed to be fair for Garden Route vendors while sustaining the platform.
+Revenue Model
+1. One-Time Vendor Setup Fee
+* Amount: R 350 (to be confirmed)
+* Purpose: Covers initial vetting, platform onboarding, and discourages low-quality or fake vendors
+* When Paid: After Admin approves the vendor application, before they can list products
+* One-time only (not recurring)
+2. Platform Commission
+* Rate: 8% – 12% per successful sale (to be finalized)
+* Recommended starting rate: 10%
+* Applied on: Item price (excluding delivery fee)
+* Example:
+   * Product sold for R 500
+   * Platform fee = R 50
+   * Vendor receives R 450
+3. Delivery Fee (Future)
+* Delivery fee paid by buyer
+* Platform may take a small portion if we coordinate delivery
+________________
+
+
+Fee Summary Table
+Fee Type
+	Amount
+	Paid By
+	When Charged
+	Notes
+	Vendor Setup Fee
+	R 350 (once)
+	Vendor
+	After approval
+	Non-refundable
+	Platform Commission
+	10%
+	Vendor
+	On successful sale
+	Deducted from payout
+	Stripe Payment Fee
+	~2.9% + R 3
+	Vendor
+	On every transaction
+	Passed through
+	Delivery Fee
+	Set by platform
+	Buyer
+	At checkout
+	Optional
+	________________
+
+
+Payouts to Vendors
+* Weekly or bi-weekly automatic payouts to vendor’s bank account
+* Minimum payout threshold: R 200
+* Stripe Connect will be used for payouts
+________________
+
+
+Early Bird / Launch Strategy
+* First 50 vendors → Reduced setup fee (e.g. R 150)
+* First 3 months → Lower commission (e.g. 7%)
+* This will help gain traction in Mossel Bay, George, Knysna, and Plett
+________________
+
+
+Future Monetization Ideas (Not for MVP)
+* Featured / promoted listings
+* Premium vendor badges
+* Market organizer partnership fees
+* Advertising for local businesses
+________________
+
+
+Current Decision
+* Setup Fee: R 350
+* Commission: 10%
+* Subject to change after first 3 months based on vendor feedback

@@ -1,0 +1,66 @@
+﻿FleaFlow - 17 Error Handling & User Feedback Strategy
+Philosophy
+Make the platform feel friendly, helpful, and forgiving — especially important for non-technical Garden Route vendors.
+________________
+
+
+Error Handling Principles
+1. User-Friendly Messages Never show raw technical errors. Always show clear, kind, and actionable messages.
+2. Graceful Degradation The app should still be usable even when something goes wrong.
+3. Prevent Errors Where Possible Good validation before submission.
+________________
+
+
+Key Error Scenarios & Messages
+Scenario
+	Message to User
+	Severity
+	Product submission rejected
+	"Your product needs some improvements. Here's why..."
+	Medium
+	Payment failed
+	"Payment didn't go through. Please try again."
+	High
+	Image upload fails
+	"Couldn't upload images. Please use smaller files."
+	Medium
+	Vendor not approved yet
+	"Your application is still under review."
+	Low
+	No internet
+	"You're offline. Please check your connection."
+	Medium
+	Out of stock
+	"Sorry, this item just sold out."
+	Medium
+	________________
+
+
+Loading & Feedback States
+* Skeleton loaders for product grids and dashboards
+* Optimistic updates where appropriate (e.g. adding to cart)
+* Toast notifications for success/error messages
+* Clear progress indicators during long processes (uploads, payments)
+________________
+
+
+Form Validation Strategy
+* Real-time validation using Zod
+* Clear inline error messages
+* Helpful hints (e.g. “Minimum 3 photos required”)
+* Disable submit button until form is valid
+________________
+
+
+Admin Feedback System
+* Admin sees clear reasons when rejecting vendors or products
+* Ability to write custom rejection notes
+* Vendors can see feedback on their dashboard
+________________
+
+
+Analytics for User Pain Points
+We will track:
+* Most common error messages
+* Drop-off points in key flows (especially onboarding and checkout)
+* Average time to list first product

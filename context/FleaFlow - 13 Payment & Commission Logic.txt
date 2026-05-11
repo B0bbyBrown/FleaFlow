@@ -1,0 +1,77 @@
+﻿FleaFlow - 13 Payment & Commission Logic
+Overview
+This document defines exactly how money moves through the platform.
+Revenue Structure
+Item
+	Amount
+	Paid By
+	When Collected
+	Vendor Setup Fee
+	R 350 (one-time)
+	Vendor
+	During onboarding
+	Platform Commission
+	10%
+	Vendor
+	On successful sale
+	Stripe Transaction Fee
+	~2.9% + R 3
+	Vendor
+	On every sale
+	Delivery Fee (if applicable)
+	Variable
+	Buyer
+	At checkout
+	________________
+
+
+Payment Flow (Buyer → Platform)
+1. Buyer adds items to cart
+2. Chooses Pickup or Local Delivery
+3. Proceeds to checkout
+4. Pays full amount (item price + delivery fee if any) via Stripe
+5. Money is held by Stripe
+6. Order status becomes “Paid”
+________________
+
+
+Commission & Payout Logic
+On Successful Order:
+* Buyer pays R 550 (example)
+* Platform Commission (10%) = R 55
+* Stripe Fee ≈ R 19
+* Vendor receives ≈ R 476
+Platform Earnings:
+* 10% commission (R 55)
+* Minus Stripe fees where applicable
+________________
+
+
+Payout Rules to Vendors
+* Frequency: Weekly (every Monday) or Bi-weekly
+* Minimum Payout Threshold: R 300
+* Method: Stripe Connect payouts to vendor’s South African bank account
+* Manual Option: Admin can trigger manual payouts in early stages
+________________
+
+
+Setup Fee Payment Flow
+1. Vendor application approved
+2. Redirected to Stripe to pay R 350 setup fee
+3. Once payment succeeds → Vendor account is activated
+4. Setup fee is non-refundable
+________________
+
+
+Refund Policy
+* Buyer refunds: Possible within 48 hours if order not confirmed
+* Commission: Not refunded on cancelled orders (to be decided)
+* Setup Fee: Non-refundable
+________________
+
+
+Technical Notes
+* Use Stripe Connect (Standard or Express) for vendor payouts
+* Platform acts as the merchant of record initially
+* All transactions processed through main Stripe account
+* Track commission and fees clearly in the database

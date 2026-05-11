@@ -1,0 +1,113 @@
+﻿FleaFlow - 03 User Roles & Permissions
+
+FleaFlow - User Roles & Permissions
+Overview
+FleaFlow has three main user roles. All vendors and products will go through a structured vetting process to maintain quality and trust on the platform.
+1. Customer (Buyer) — Default Role
+Capabilities:
+
+Browse and search all approved products
+View product details and vendor profiles
+Add items to cart and complete checkout
+Choose between market pickup or local delivery (Mossel Bay to Plett)
+Manage their orders and saved addresses
+Contact vendors regarding orders
+Leave reviews after receiving items
+
+Restrictions:
+
+Cannot list products
+No access to vendor or admin tools
+
+
+2. Vendor (Seller)
+Capabilities:
+
+Create and manage their Vendor Profile
+Submit products for listing (after approval)
+Manage their active listings (edit, pause, remove)
+View and manage orders
+Set pickup locations and availability
+View sales and earnings
+
+Requirements:
+
+Must apply and be approved by Admin (vetting process)
+Must be a real Garden Route market vendor (Mossel Bay to Plett)
+Pay one-time setup fee (R350)
+Products must be individually vetted before going live
+
+
+3. Admin (Founder)
+Capabilities:
+
+Full platform access
+Review and approve/reject vendor applications
+Review and approve/reject individual products
+Manage all orders and disputes
+Set platform fees and commissions
+View analytics and financial reports
+
+
+Role Summary Table
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RoleCan BrowseCan SellCan BuyNeeds ApprovalDashboard AccessCustomerYesNoYesNoCustomer DashboardVendorYesYesYesYes (vetting)Vendor DashboardAdminYesYesYesNoFull Admin Dashboard
+
+Vetting Notes (Most Important Section)
+Vendor Vetting:
+
+Proof they sell at real Garden Route markets (Mossel Bay to Plett)
+Photo of their stall / market setup (recommended)
+Honest bio and contact details
+Manual review by Admin (you) in the beginning
+
+Product Vetting:
+
+Minimum 3 real photos taken by the seller
+Accurate description and condition
+Fair pricing
+Physical item only
+No prohibited / illegal items
+Must match the vendor’s approved profile
+
+Early Stage Approach:
+
+You (as founder/admin) will personally vet both vendors and products
+Goal is to keep quality high and build buyer trust
+

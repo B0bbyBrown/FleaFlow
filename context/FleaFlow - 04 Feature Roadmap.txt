@@ -1,0 +1,72 @@
+﻿FleaFlow - 04 Feature Roadmap
+________________
+
+
+FleaFlow - Feature Roadmap
+Project Overview
+A modern and minimal digital flea market platform serving vendors and buyers from Mossel Bay to Plettenberg Bay (Garden Route, South Africa).
+Monetization
+* One-time small setup fee for new vendors
+* Platform commission on every successful sale
+Core Principles
+* Modern & minimal design
+* Proper vetting of vendors and products
+* Support both market pickup and local delivery
+* Focused only on the Garden Route region
+________________
+
+
+MVP - Phase 1 (First Version)
+1. Authentication & Onboarding
+* User sign up / login
+* Vendor application + vetting process (Admin approval)
+* Payment of one-time setup fee
+2. Product Listing System
+* Vendors can submit products for approval
+* Multiple photo uploads
+* Title, description, price, category, condition, quantity
+* Admin product vetting & approval
+3. Marketplace (Buyer Experience)
+* Clean, modern browsing page
+* Search + filters (price, category, location, condition)
+* Product detail pages with zoomable photos
+* Vendor profile pages
+4. Cart & Checkout
+* Add to cart functionality
+* Choose Pickup (at chosen market) or Local Delivery
+* Stripe payment integration
+* Order confirmation
+5. Dashboards
+* Vendor Dashboard: Manage listings, view orders, earnings
+* Admin Dashboard (you): Approve vendors/products, manage fees, view all orders & analytics
+6. Basic Order Management
+* Order status tracking
+* Buyer & vendor communication
+________________
+
+
+Phase 2 (Next 1–2 Months After Launch)
+* Garden Route Market Events calendar
+* Tag products to specific markets
+* Improved local delivery options (zones: Mossel Bay, George, Knysna, Plett, etc.)
+* Ratings & reviews system
+* Mobile optimization polish
+* Basic sales reports for vendors
+________________
+
+
+Phase 3 (Future Features)
+* Advanced vendor analytics
+* Featured / promoted listings
+* WhatsApp notifications
+* Saved favourites / wishlist
+* Payout system to vendors
+* Market news & announcements section
+________________
+
+
+Non-Goals (Not in near future)
+* Shipping outside Garden Route
+* Auctions
+* International sales
+* Complex logistics / full courier integration

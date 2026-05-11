@@ -1,0 +1,81 @@
+﻿FleaFlow - 09 Vendor Onboarding & Vetting Process
+________________
+
+
+FleaFlow - Vendor Onboarding & Vetting Process
+Overview
+To maintain quality and trust, every vendor must go through a structured onboarding and vetting process before they can list products.
+Vendor Onboarding Flow
+1. Registration
+   * Vendor signs up with email/phone
+   * Selects “Become a Vendor”
+2. Application Form
+   * Full name & contact details
+   * Which markets they attend (Mossel Bay, George, Knysna, Plett, etc.)
+   * Stall number / Market references (if any)
+   * Short bio (“What do you usually sell?”)
+   * ID / Proof of identity (optional but recommended)
+3. Setup Fee Payment
+   * Pay R 350 one-time fee (via Stripe)
+   * Payment must clear before proceeding
+4. Admin Review & Approval
+   * You (Admin) review the application
+   * Approve or request more information / reject
+5. Account Activation
+   * Vendor gets access to Vendor Dashboard
+   * Can now submit products for approval
+________________
+
+
+Vetting Criteria
+Vendor Vetting
+* Must be a real person who attends Garden Route markets
+* Clear intent to sell physical goods
+* Honest and complete application
+* No history of scams or bad behavior (checked manually in early days)
+Product Vetting (Per Item)
+* Must be a physical item (no digital products or services for now)
+* Good quality photos (minimum 3 photos, well-lit)
+* Accurate title and description
+* Reasonable pricing
+* No prohibited items (weapons, illegal goods, counterfeit brands, etc.)
+* Condition must be honestly declared
+________________
+
+
+Vendor Approval Statuses
+Status
+	Meaning
+	Can List Products?
+	Pending
+	Application submitted
+	No
+	Under Review
+	Admin is checking
+	No
+	Approved
+	Full access granted
+	Yes
+	Rejected
+	Application denied
+	No
+	Suspended
+	Temporary ban (policy violation)
+	No
+	________________
+
+
+Admin Checklist (For You)
+* Proof they sell at local markets
+* Photos look real and match description
+* No red flags in profile
+* Setup fee paid
+* Contact number is reachable
+________________
+
+
+Goals of Vetting
+* Build buyer trust
+* Protect the reputation of the platform
+* Keep the quality of the digital flea market high
+* Reduce fraud and low-effort listings

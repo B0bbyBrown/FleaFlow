@@ -1,0 +1,58 @@
+﻿FleaFlow - 05 Design & UI Principles
+________________
+
+
+FleaFlow - Design & UI Principles
+Overall Design Direction
+Modern + Minimal with a warm, approachable feel that reflects the Garden Route lifestyle.
+Design Philosophy
+* Clean, uncluttered interfaces
+* Lots of white space (or soft natural backgrounds)
+* High-quality product photography as the hero element
+* Friendly but professional tone
+* Fast and intuitive to use, even for non-tech-savvy vendors
+Core Design Values
+Principle
+	Description
+	Minimal
+	Remove anything that is not necessary
+	Modern
+	Clean typography, generous spacing, subtle shadows
+	Warm & Human
+	Soft warm neutrals + gentle accent colors (inspired by Garden Route)
+	Trustworthy
+	Clear layout, good photography, transparent information
+	Mobile First
+	Most users will browse and list on their phones
+	Fast Loading
+	Optimized images and clean code
+	Color Palette
+Primary Accent:
+* Warm Terracotta / Soft Orange (#c2410c or #e07a5f) — represents energy and local markets
+Supporting Colors:
+* Neutral Dark: #1f2937
+* Neutral Light: #f8fafc
+* Soft Beige / Sand: #f5e8d3 (subtle Garden Route feel)
+* Success Green: Soft green for positive actions
+* Danger: Soft red for errors
+Background: Mostly clean white/light with subtle texture options
+Typography
+* Heading Font: Clean sans-serif (e.g. Inter or Satoshi)
+* Body Font: Clean, highly readable sans-serif
+* Font sizes generous for mobile use
+* Good hierarchy (clear distinction between titles and body text)
+UI Component Style
+* Buttons: Rounded corners (8–12px), clear hover states
+* Cards: Subtle shadows, generous padding, image-focused
+* Forms: Clean, spacious input fields with good labels
+* Navigation: Simple top bar + bottom nav on mobile
+* Product grids: Beautiful photo-first layout
+Key Screens Feel
+* Homepage: Big hero image of Garden Route market + featured items
+* Product Page: Large photos, clean description, clear price and action buttons
+* Vendor Dashboard: Minimal, task-focused, not overwhelming
+* Admin Dashboard: Functional and organized
+Image Style
+* All product photos must be real photos taken by the seller (no stock images)
+* Encourage natural lighting and lifestyle shots
+* Consistent cropping and quality guidelines during vetting

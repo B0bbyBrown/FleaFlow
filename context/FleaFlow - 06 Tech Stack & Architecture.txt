@@ -1,0 +1,91 @@
+﻿FleaFlow - 06 Tech Stack & Architecture
+Project Goal
+Build a fast, modern, scalable, and maintainable web application for the Garden Route digital flea market.
+Core Technology Decisions
+Layer
+	Technology
+	Reason
+	Framework
+	Next.js 15 (App Router)
+	Best performance, SEO, and developer experience
+	Language
+	TypeScript
+	Type safety and better long-term maintenance
+	Styling
+	CSS Modules + CSS Variables
+	Full custom UI library (no Tailwind)
+	UI Library
+	Custom UI Library (@/ui)
+	Complete design control
+	Database
+	PostgreSQL
+	Reliable and scalable
+	Database Service
+	Supabase or Neon
+	Easy management + good free tier
+	ORM
+	Prisma
+	Excellent TypeScript support
+	Authentication
+	Clerk or NextAuth.js
+	Fast and secure auth
+	Payments
+	Stripe
+	Reliable payments + South African support
+	Image Uploads
+	UploadThing or Supabase Storage
+	Easy and optimized images
+	Deployment
+	Vercel
+	Best platform for Next.js
+	Forms & Validation
+	React Hook Form + Zod
+	Great developer experience
+	________________
+
+
+Architecture Overview
+* App Router (Next.js 15)
+* Server Components by default where possible
+* Server Actions for mutations
+* Client Components only when interactivity is needed
+* Feature-based folder structure
+Project Folder Structure
+fleaflow/
+├── src/
+│   ├── app/                  # Next.js App Router
+│   ├── ui/                   # Our custom UI component library
+│   ├── components/           # App-specific components
+│   ├── lib/                  # Utilities, prisma, stripe, etc.
+│   ├── hooks/
+│   ├── types/
+│   └── features/             # Feature-based organization
+├── public/
+├── prisma/
+└── docs/                     # This documentation library
+Key Technical Principles
+* Performance First — Fast loading on mobile (important for Garden Route users)
+* Mobile Responsive — Majority of users will be on phones
+* Type Safe — Strong TypeScript usage everywhere
+* Maintainable — Clean code and good documentation
+* Scalable — Designed to grow from MVP to hundreds of vendors
+* Security — Proper vetting workflows, data validation, and protection
+________________
+
+
+Third-Party Services
+* Clerk – Authentication & User Management
+* Stripe – Payments & Payouts
+* Supabase / Neon – Database + Storage
+* UploadThing – Image uploads
+* Vercel – Hosting + Analytics
+* Resend – Email notifications (optional)
+________________
+
+
+Future Considerations
+* Possible WhatsApp Business API integration (popular in South Africa)
+* Caching strategy for product listings
+* Background jobs for order processing
+________________
+________________

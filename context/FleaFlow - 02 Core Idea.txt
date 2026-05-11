@@ -1,0 +1,22 @@
+﻿FleaFlow - 02 Core Idea
+One-Sentence Summary
+"The digital flea market for the Garden Route."
+Core Concept
+FleaFlow is a modern online marketplace for vendors who sell at physical markets from Mossel Bay to Plettenberg Bay. It allows them to list items for sale during the week with easy local pickup or delivery.
+Problem It Solves
+* Local vendors can only trade on weekends
+* Good stock sits unsold during the week
+* Buyers want access to unique local items without waiting for market day
+* No clean, trustworthy platform exists for this specific region
+Unique Value Propositions
+* Focused only on the Garden Route (Mossel Bay → Plett)
+* Proper vetting of vendors and products for quality and trust
+* Supports both market pickup and local delivery
+* Modern and minimal design
+* Simple enough for non-technical vendors to use
+Monetization
+* Small one-time setup fee for vendors
+* Platform commission on sales
+Non-Goals
+* Nationwide or international reach (for now)
+* Shipping outside the Garden Route

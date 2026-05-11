@@ -1,0 +1,63 @@
+﻿FleaFlow - 16 Security, Privacy & Compliance
+Overview
+This document outlines how we will protect user data, ensure platform security, and comply with relevant South African laws.
+Key Compliance Areas
+Area
+	Requirement
+	Status
+	POPIA
+	Protection of Personal Information Act
+	Critical
+	PAIA
+	Promotion of Access to Information
+	Important
+	Consumer Protection Act
+	Fair trading practices
+	Important
+	PCI-DSS
+	Payment card data security (via Stripe)
+	Handled by Stripe
+	________________
+
+
+Security Measures
+Authentication & Access:
+* Strong password policies + optional 2FA
+* Role-based access control (RBAC)
+* JWT / Session management best practices
+* Protected routes for Vendor and Admin areas
+Data Protection:
+* Encrypt sensitive data in transit (HTTPS)
+* Hash passwords
+* Minimize collection of personal data
+* Allow users to request data deletion
+* Secure image storage (no direct public URLs without verification)
+Admin & Moderation:
+* All vendor and product approvals done manually in early stages
+* Audit log for admin actions
+* Rate limiting on critical actions
+________________
+
+
+Privacy Policy Key Points
+* We collect: Name, email, phone number, address, product photos & descriptions
+* We do not sell user data
+* Phone numbers will be visible to buyers only after purchase (or with consent)
+* Users can request account deletion
+* Data is stored on PlanetScale (secure cloud)
+________________
+
+
+Risk Areas & Mitigation
+1. Fake Vendors → Strict vetting + setup fee
+2. Scam Listings → Product approval workflow
+3. Payment Disputes → Clear refund policy + Stripe protection
+4. Account Takeovers → Secure auth + session management
+________________
+
+
+Future Considerations
+* Full POPIA compliance audit before public launch
+* Privacy Policy + Terms of Service pages
+* Cookie consent banner (if needed)
+* Backup and disaster recovery plan
