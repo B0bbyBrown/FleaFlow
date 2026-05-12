@@ -1,13 +1,34 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { getToken } from "next-auth/jwt";
+import { jwtVerify } from "jose";
+
+async function getSessionToken(request: NextRequest) {
+  const cookieName =
+    process.env.NODE_ENV === "production"
+      ? "__Secure-authjs.session-token"
+      : "authjs.session-token";
+
+  const token = request.cookies.get(cookieName)?.value;
+  if (!token) return null;
+
+  const secret = process.env.NEXTAUTH_SECRET;
+  if (!secret) return null;
+
+  try {
+    const key = new TextEncoder().encode(secret);
+    const { payload } = await jwtVerify(token, key, { algorithms: ["HS256"] });
+    return payload as { role?: string; sub?: string };
+  } catch {
+    return null;
+  }
+}
 
 export async function middleware(request: NextRequest) {
-  const token = await getToken({ req: request });
+  const token = await getSessionToken(request);
   const { pathname } = request.nextUrl;
 
   const isLoggedIn = !!token;
-  const role = token?.role as string | undefined;
+  const role = token?.role;
 
   const isVendorRoute = pathname.startsWith("/vendor");
   const isAdminRoute = pathname.startsWith("/admin");
