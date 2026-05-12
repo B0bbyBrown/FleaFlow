@@ -1,6 +1,36 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { jwtVerify } from "jose";
+import { jwtDecrypt } from "jose";
+
+/**
+ * NextAuth v5 encrypts JWTs with A256CBC-HS512 using a key derived
+ * from NEXTAUTH_SECRET via HKDF. We replicate that derivation here
+ * so the middleware can read the session without importing the Prisma-
+ * dependent auth config.
+ */
+async function getDerivedEncryptionKey(secret: string): Promise<Uint8Array> {
+  const encoder = new TextEncoder();
+  const keyMaterial = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HKDF" },
+    false,
+    ["deriveBits"]
+  );
+
+  const bits = await crypto.subtle.deriveBits(
+    {
+      name: "HKDF",
+      hash: "SHA-256",
+      salt: encoder.encode(""),
+      info: encoder.encode("Auth.js Generated Encryption Key"),
+    },
+    keyMaterial,
+    512
+  );
+
+  return new Uint8Array(bits);
+}
 
 async function getSessionToken(request: NextRequest) {
   const cookieName =
@@ -15,8 +45,10 @@ async function getSessionToken(request: NextRequest) {
   if (!secret) return null;
 
   try {
-    const key = new TextEncoder().encode(secret);
-    const { payload } = await jwtVerify(token, key, { algorithms: ["HS256"] });
+    const encryptionKey = await getDerivedEncryptionKey(secret);
+    const { payload } = await jwtDecrypt(token, encryptionKey, {
+      clockTolerance: 15,
+    });
     return payload as { role?: string; sub?: string };
   } catch {
     return null;
@@ -32,7 +64,8 @@ export async function middleware(request: NextRequest) {
 
   const isVendorRoute = pathname.startsWith("/vendor");
   const isAdminRoute = pathname.startsWith("/admin");
-  const isAuthRoute = pathname.startsWith("/sign-in") || pathname.startsWith("/sign-up");
+  const isAuthRoute =
+    pathname.startsWith("/sign-in") || pathname.startsWith("/sign-up");
 
   if (isAuthRoute && isLoggedIn) {
     return NextResponse.redirect(new URL("/", request.url));
