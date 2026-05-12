@@ -17,21 +17,25 @@ export async function registerUser(formData: FormData) {
     return { error: "Password must be at least 8 characters." };
   }
 
-  const existing = await prisma.user.findUnique({ where: { email } });
-  if (existing) {
-    return { error: "An account with this email already exists." };
+  try {
+    const existing = await prisma.user.findUnique({ where: { email } });
+    if (existing) {
+      return { error: "An account with this email already exists." };
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 12);
+
+    await prisma.user.create({
+      data: {
+        name,
+        email,
+        password: hashedPassword,
+        role: role === "VENDOR" ? "VENDOR" : "CUSTOMER",
+      },
+    });
+
+    return { success: true };
+  } catch {
+    return { error: "Something went wrong. Please try again." };
   }
-
-  const hashedPassword = await bcrypt.hash(password, 12);
-
-  await prisma.user.create({
-    data: {
-      name,
-      email,
-      password: hashedPassword,
-      role: role === "VENDOR" ? "VENDOR" : "CUSTOMER",
-    },
-  });
-
-  return { success: true };
 }

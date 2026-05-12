@@ -8,7 +8,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Stack
 - Next.js 16 App Router, TypeScript strict, CSS Modules (NO Tailwind)
-- Prisma 7 + PlanetScale (MySQL), NextAuth v5, Stripe, UploadThing
+- Prisma 7 + PlanetScale (PostgreSQL), Prisma Accelerate for runtime queries
+- NextAuth v5, Stripe, UploadThing
 
 ## Key Conventions
 - Custom UI components live in `src/ui/` — each with its own folder, CSS Module, and barrel export
@@ -19,9 +20,10 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Routes: kebab-case
 
 ## Database
-- PlanetScale uses `relationMode = "prisma"` — all relations need `@@index` on foreign keys
-- No native foreign keys — Prisma handles referential integrity
-- `images` field on Product stores JSON-stringified array (MySQL has no native string arrays)
+- PlanetScale PostgreSQL with native foreign keys (real CASCADE, not emulated)
+- `DATABASE_URL` (direct PG connection) is used by `prisma db push` / migrations
+- `ACCELERATE_URL` (Prisma Accelerate) is used by PrismaClient at runtime
+- `images` field on Product uses native PostgreSQL `String[]` arrays
 
 ## Auth
 - Role-based: CUSTOMER, VENDOR, ADMIN

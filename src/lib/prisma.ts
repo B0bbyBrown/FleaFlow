@@ -1,24 +1,31 @@
 import { PrismaClient } from "@prisma/client";
-import { PrismaPlanetScale } from "@prisma/adapter-planetscale";
+import { PrismaPg } from "@prisma/adapter-pg";
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
 function makePrisma(): PrismaClient {
-  const url = process.env.DATABASE_URL;
-  if (!url) {
-    throw new Error(
-      "DATABASE_URL is not set. Add it to .env.local for development."
-    );
+  const directUrl = process.env.DATABASE_URL;
+
+  if (directUrl) {
+    const adapter = new PrismaPg(directUrl);
+    return new PrismaClient({ adapter });
   }
-  const adapter = new PrismaPlanetScale({ url });
-  return new PrismaClient({ adapter });
+
+  const accelerateUrl = process.env.ACCELERATE_URL;
+  if (accelerateUrl) {
+    return new PrismaClient({ accelerateUrl });
+  }
+
+  throw new Error(
+    "Neither DATABASE_URL nor ACCELERATE_URL is set. Add them to .env.local"
+  );
 }
 
 /**
  * Lazily initialises PrismaClient so that module evaluation during
- * `next build` (without DATABASE_URL) does not throw.
+ * `next build` (without env vars) does not throw.
  */
 export const prisma = new Proxy({} as PrismaClient, {
   get(_target, prop: string | symbol) {

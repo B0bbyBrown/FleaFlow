@@ -4,8 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider     = "mysql"
-  relationMode = "prisma"
+  provider = "postgresql"
 }
 
 // ─── NextAuth Models ───
@@ -92,7 +91,7 @@ model Product {
   title       String
   description String    @db.Text
   price       Decimal   @db.Decimal(10, 2)
-  images      String    @db.Text
+  images      String[]
   category    Category
   condition   Condition
   quantity    Int       @default(1)

@@ -7,7 +7,7 @@ The Garden Route's digital flea market — a modern marketplace platform serving
 - **Framework:** Next.js 16 (App Router)
 - **Language:** TypeScript (strict)
 - **Styling:** CSS Modules + CSS Variables (custom UI library)
-- **Database:** MySQL via PlanetScale
+- **Database:** PostgreSQL via PlanetScale + Prisma Accelerate
 - **ORM:** Prisma 7
 - **Auth:** NextAuth.js v5 (credentials + Google OAuth)
 - **Payments:** Stripe
@@ -20,7 +20,7 @@ The Garden Route's digital flea market — a modern marketplace platform serving
 
 - Node.js 20+
 - pnpm
-- A PlanetScale database (or local MySQL)
+- A PlanetScale PostgreSQL database
 
 ### Setup
 
@@ -30,7 +30,7 @@ pnpm install
 
 # Copy environment variables
 cp .env.example .env.local
-# Fill in DATABASE_URL, NEXTAUTH_SECRET, etc.
+# Fill in DATABASE_URL, ACCELERATE_URL, NEXTAUTH_SECRET, etc.
 
 # Generate Prisma client
 npx prisma generate

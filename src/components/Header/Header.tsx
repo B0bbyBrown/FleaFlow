@@ -1,10 +1,13 @@
 import Link from "next/link";
 import styles from "./Header.module.css";
 import { Button } from "@/ui/Button";
+import { MobileMenu } from "./MobileMenu";
 import { auth } from "@/lib/auth";
 
 export async function Header() {
   const session = await auth();
+  const role = session?.user?.role;
+  const isLoggedIn = !!session;
 
   return (
     <header className={styles.header}>
@@ -17,12 +20,12 @@ export async function Header() {
           <Link href="/marketplace" className={styles.navLink}>
             Marketplace
           </Link>
-          {session?.user?.role === "VENDOR" && (
+          {role === "VENDOR" && (
             <Link href="/vendor/dashboard" className={styles.navLink}>
               Dashboard
             </Link>
           )}
-          {session?.user?.role === "ADMIN" && (
+          {role === "ADMIN" && (
             <Link href="/admin/dashboard" className={styles.navLink}>
               Admin
             </Link>
@@ -30,15 +33,15 @@ export async function Header() {
         </nav>
 
         <div className={styles.actions}>
-          {session ? (
-            <Link href="/api/auth/signout">
+          {isLoggedIn ? (
+            <Link href="/api/auth/signout" className={styles.desktopOnly}>
               <Button variant="outline" size="sm">
                 Sign Out
               </Button>
             </Link>
           ) : (
             <>
-              <Link href="/sign-in">
+              <Link href="/sign-in" className={styles.desktopOnly}>
                 <Button variant="outline" size="sm">
                   Sign In
                 </Button>
@@ -48,6 +51,7 @@ export async function Header() {
               </Link>
             </>
           )}
+          <MobileMenu role={role} isLoggedIn={isLoggedIn} />
         </div>
       </div>
     </header>
